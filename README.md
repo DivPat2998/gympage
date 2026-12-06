@@ -14,7 +14,10 @@ css/styles.css
 js/shared.js        Supabase client, chart, helpers
 js/app.js           client accounts, logging, progress
 js/admin.js         coach view
+js/coach-chat.js    AI coach chat widget
 supabase/schema.sql tables + RLS policies (run once in Supabase)
+supabase/ai-coach.sql                  AI chat usage table (run once)
+supabase/functions/coach-chat/index.ts Edge Function that calls Claude
 netlify.toml        static deploy settings
 ```
 
@@ -87,6 +90,64 @@ To add another coach later, run the same insert with their email. To remove one:
 1. In a private/incognito window, sign up as a test client (`client-a@…`), save a profile and log a weigh-in.
 2. In another private window, sign up as a second client (`client-b@…`). Their progress section should be empty: they can't see client A's data.
 3. In your normal window, open **Coach view**. You should see both clients and their logs.
+
+---
+
+---
+
+## AI coach chatbot (optional)
+
+The **💬 AI Coach** button opens a chat that answers clients' training and nutrition questions using their own saved profile, weigh-ins and workouts. It runs on Claude (model `claude-opus-5-5`) through a **Supabase Edge Function**. That function holds the Anthropic API key on Supabase's servers, so the key never reaches the browser.
+
+- Only logged-in users can chat. The function checks their login and reads **only their own** data.
+- Each client gets **30 messages a day** (change with the `COACH_DAILY_LIMIT` secret). Clients can't reset their own count.
+- **Cost:** roughly $0.01–0.03 per message at current Claude Opus 5.5 prices ($4 / $20 per million input/output tokens). The daily cap limits the worst case to under about $1 per client per day.
+- **Privacy:** to answer, the client's profile and recent logs are sent to Anthropic's API. Mention this in your client onboarding.
+
+### A. Create the usage table
+**SQL Editor → New query**, paste all of `supabase/ai-coach.sql`, **Run**.
+
+### B. Get an Anthropic API key
+1. Go to <https://platform.claude.com> (the Claude Console, separate from a claude.ai chat account), sign in, and add billing credits under **Billing**.
+2. **API Keys → Create Key**, name it `ironhour-coach`, and copy it (`sk-ant-…`). It's shown only once.
+
+> Never put this key in `config.js`, the repo, or a chat message. It goes only into Supabase secrets (next step).
+
+### C. Store the key as a Supabase secret
+**Edge Functions → Secrets** (or *Project Settings → Edge Functions*) → **Add new secret**:
+
+| Name | Value |
+|---|---|
+| `ANTHROPIC_API_KEY` | your `sk-ant-…` key |
+| `COACH_DAILY_LIMIT` *(optional)* | e.g. `20` |
+
+### D. Deploy the function
+**Option 1: in the browser (no installs)**
+1. **Edge Functions → Deploy a new function → Via Editor**.
+2. Name it exactly **`coach-chat`**.
+3. Delete the sample code, paste all of `supabase/functions/coach-chat/index.ts`, then click **Deploy function**.
+4. Open the function's **Details / Settings** and turn **off** *Verify JWT with legacy secret* (or *Enforce JWT verification*), then save. The function checks the login itself; the legacy gateway check can reject logins on projects that use the new API keys.
+
+**Option 2: with the Supabase CLI** (needs Node.js)
+```bash
+npx supabase login
+npx supabase link --project-ref ibgyhqwmnfzyciybfoaw
+npx supabase functions deploy coach-chat      # uses supabase/config.toml (verify_jwt = false)
+npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+```
+
+### E. Test it
+Log in on the site, click **💬 AI Coach** and try *"Review my last week of training"*.
+
+| Message in the chat | Fix |
+|---|---|
+| "The AI coach function isn't deployed yet" | Step D: check the function name is exactly `coach-chat`. |
+| "…the Anthropic API key is missing or invalid" | Step C: check the secret name and value, then redeploy. |
+| "Your session has expired" right after logging in | Turn off the JWT verification toggle (step D.4). |
+| "The AI coach isn't set up yet (run supabase/ai-coach.sql)" | Step A. |
+| Any other error | Edge Functions → `coach-chat` → **Logs**. |
+
+To see AI usage per client, there's a ready-made query at the bottom of `supabase/ai-coach.sql`.
 
 ---
 

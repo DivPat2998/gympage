@@ -1,0 +1,4 @@
+# Only used if you deploy with the Supabase CLI (`supabase functions deploy coach-chat`).
+# The function checks the user's login itself, so the gateway's legacy JWT check is off.
+[functions.coach-chat]
+verify_jwt = false

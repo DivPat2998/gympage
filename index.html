@@ -445,6 +445,22 @@
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel"><span aria-hidden="true">💬</span> AI Coach</button>
+<aside class="chat-panel" id="chatPanel" aria-label="AI coach chat" hidden>
+  <div class="chat-head">
+    <div><b>AI Coach</b><span>Knows your profile &amp; logs · suggestions, not medical advice</span></div>
+    <button class="chat-icon hidden" type="button" id="chatClear" title="Start a new chat" aria-label="Start a new chat">↺</button>
+    <button class="chat-icon" type="button" id="chatClose" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-suggest" id="chatSuggest"></div>
+  <form class="chat-form" id="chatForm">
+    <textarea id="chatInput" rows="1" maxlength="1500" placeholder="Ask about your training or meals…" aria-label="Message the AI coach"></textarea>
+    <button class="chat-send" id="chatSend" type="submit" aria-label="Send">➤</button>
+  </form>
+  <div class="chat-foot"><span id="chatQuota"></span><span>Your coach has the final say.</span></div>
+</aside>
+
 <section id="faq">
   <div class="wrap">
     <div class="section-head reveal">
@@ -824,5 +840,6 @@
 <script src="config.js"></script>
 <script src="js/shared.js"></script>
 <script src="js/app.js"></script>
+<script src="js/coach-chat.js"></script>
 </body>
 </html>
