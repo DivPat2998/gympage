@@ -13,6 +13,6 @@
 // NEVER put the "secret" / "service_role" key here. It bypasses RLS.
 // =====================================================================
 window.IRONHOUR_CONFIG = {
-  SUPABASE_URL: "PASTE_YOUR_PROJECT_URL_HERE",
-  SUPABASE_KEY: "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
+  SUPABASE_URL: "https://ibgyhqwmnfzyciybfoaw.supabase.co",
+  SUPABASE_KEY: "sb_publishable_6FV6yiJrCCPQcWqvW-6JdQ_smcbdMnX"
 };
