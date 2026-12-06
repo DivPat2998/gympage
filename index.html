@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRONHOUR — Strength Training for Busy Beginners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #111111;
+    --card: #171717;
+    --line: #2b2b2b;
+    --text: #f4f4f6;
+    --muted: #a3a3ad;
+    --accent: #e11d2a;
+    --accent-2: #ff6b6b;
+    --radius: 18px;
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(var(--max), 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, .display { font-family: "Anton", Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; line-height: 1; }
+  .eyebrow {
+    display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: .9rem;
+  }
+  section { padding: clamp(4rem, 9vw, 7rem) 0; }
+  .section-head { max-width: 680px; margin-bottom: 2.75rem; }
+  .section-head h2 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 1rem; }
+  .section-head p { color: var(--muted); font-size: 1.08rem; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,10,.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: "Anton", sans-serif; font-size: 1.5rem; letter-spacing: .04em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.35rem; font-size: .92rem; font-weight: 500; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .95rem 1.6rem; border-radius: 999px; font-weight: 700; font-size: .95rem;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgba(225,29,42,.6); }
+  .btn-ghost { border: 1.5px solid var(--line); }
+  .btn-ghost:hover { border-color: var(--text); }
+
+  /* HERO */
+  .hero { position: relative; overflow: hidden; padding: clamp(4rem, 10vw, 8rem) 0 clamp(4rem, 8vw, 6rem); }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px;
+    background: radial-gradient(circle, rgba(225,29,42,.2), transparent 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ""; position: absolute; left: -15%; bottom: -40%; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px;
+    background: radial-gradient(circle, rgba(255,107,107,.1), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .9fr; gap: 3rem; align-items: center; }
+  .hero h1 { font-size: clamp(3.4rem, 10vw, 7.5rem); margin-bottom: 1.5rem; }
+  .hero h1 .hl { color: var(--accent); display: block; }
+  .hero h1 .stroke { -webkit-text-stroke: 2px var(--text); color: transparent; }
+  .hero p.lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--muted); max-width: 540px; margin-bottom: 2rem; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: .9rem; }
+  .stats { display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap; }
+  .stat .num { font-family: "Anton", sans-serif; font-size: 2.4rem; line-height: 1; }
+  .stat .num em { color: var(--accent); font-style: normal; }
+  .stat .lbl { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-top: .35rem; }
+
+  .hero-card {
+    background: linear-gradient(160deg, #1d1d1d, #111111);
+    border: 1px solid var(--line); border-radius: 24px; padding: 1.75rem;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+    transform: rotate(2deg);
+  }
+  .hero-card .tag { font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--accent-2); }
+  .hero-card h3 { font-size: 1.4rem; margin: .4rem 0 1.25rem; }
+  .timer-row { display: flex; justify-content: space-between; align-items: center; padding: .85rem 0; border-top: 1px dashed var(--line); font-weight: 500; }
+  .timer-row span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .progress { height: 8px; background: var(--line); border-radius: 99px; margin-top: 1.25rem; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; animation: fill 2.2s .4s ease-out forwards; }
+  @keyframes fill { to { width: 72%; } }
+
+  /* MARQUEE */
+  .marquee { background: var(--accent); color: #fff; overflow: hidden; padding: 1rem 0; transform: rotate(-1.5deg); margin: 0 -2rem; }
+  .marquee-track { display: flex; gap: 3rem; width: max-content; animation: scroll 28s linear infinite; }
+  .marquee-track span { font-family: "Anton", sans-serif; font-size: 1.6rem; text-transform: uppercase; white-space: nowrap; }
+  .marquee-track span::after { content: "✦"; margin-left: 3rem; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* PLAN */
+  .plan-toggle, .seg { display: inline-flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px; margin-bottom: 2rem; }
+  .plan-toggle button, .seg button {
+    background: none; border: 0; color: var(--muted); font: inherit; font-weight: 600; font-size: .9rem;
+    padding: .65rem 1.3rem; border-radius: 999px; cursor: pointer; transition: .2s;
+  }
+  .plan-toggle button.active, .seg button.active { background: var(--text); color: var(--bg); }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .9rem; }
+  .day {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.25rem 1.1rem; display: flex; flex-direction: column; min-height: 230px;
+    transition: transform .25s, border-color .25s;
+  }
+  .day:hover { transform: translateY(-4px); border-color: #3c3c48; }
+  .day .dname { font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .day h4 { font-size: 1.1rem; margin: .5rem 0 .75rem; line-height: 1.25; }
+  .day ul { list-style: none; font-size: .86rem; color: var(--muted); display: grid; gap: .3rem; }
+  .day ul li::before { content: "→ "; color: var(--accent); }
+  .day .dur { margin-top: auto; padding-top: 1rem; font-size: .8rem; font-weight: 700; }
+  .day.train { border-top: 4px solid var(--accent); }
+  .day.cardio { border-top: 4px solid var(--accent-2); }
+  .day.rest { border-top: 4px solid #5b5b68; background: var(--bg-2); }
+  .day.rest h4 { color: var(--muted); }
+  .plan-note { margin-top: 1.5rem; color: var(--muted); font-size: .92rem; }
+  .plan-note strong { color: var(--text); }
+
+  /* EXERCISES */
+  #warmup, #nutrition, #meals { background: var(--bg-2); }
+  .ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .ex {
+    position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.75rem; overflow: hidden; transition: transform .25s, border-color .25s;
+  }
+  .ex:hover { transform: translateY(-5px); border-color: var(--accent); }
+  .ex .idx { position: absolute; top: .6rem; right: 1.1rem; font-family: "Anton", sans-serif; font-size: 4.5rem; color: #23232b; line-height: 1; }
+  .ex .icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; font-size: 1.7rem; background: rgba(225,29,42,.12); margin-bottom: 1.1rem; position: relative; }
+  .ex h3 { font-size: 1.35rem; margin-bottom: .35rem; position: relative; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+  .chip { font-size: .72rem; font-weight: 600; padding: .25rem .65rem; border-radius: 99px; background: #26262f; color: var(--muted); }
+  .chip.lime { background: rgba(225,29,42,.13); color: var(--accent); }
+  .ex ol { padding-left: 1.2rem; display: grid; gap: .45rem; font-size: .93rem; color: #d6d6dc; }
+  .ex ol li::marker { color: var(--accent); font-weight: 700; }
+  .tip { margin-top: 1.1rem; padding: .8rem 1rem; border-radius: 12px; background: rgba(255,107,107,.08); border-left: 3px solid var(--accent-2); font-size: .85rem; color: #f7c4c4; }
+
+  /* NUTRITION */
+  .nut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+  .nut { padding: 1.75rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
+  .nut .big { font-family: "Anton", sans-serif; font-size: 2.6rem; color: var(--accent); line-height: 1; margin-bottom: .6rem; }
+  .nut h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+  .nut p { color: var(--muted); font-size: .93rem; }
+  .plate {
+    margin-top: 2.5rem; display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: center;
+    background: linear-gradient(135deg, #220b0d, #1a1a20 60%); border: 1px solid var(--line); border-radius: 24px; padding: 2rem;
+  }
+  .plate-viz {
+    width: 180px; height: 180px; border-radius: 50%;
+    background: conic-gradient(var(--accent) 0 30%, var(--accent-2) 30% 55%, #4ade80 55% 95%, #e5e7eb 95% 100%);
+    position: relative; box-shadow: 0 0 0 10px #26262f;
+  }
+  .plate-viz::after { content: ""; position: absolute; inset: 32%; border-radius: 50%; background: #1a0b0c; }
+  .legend { display: grid; gap: .65rem; }
+  .legend div { display: flex; align-items: center; gap: .75rem; font-size: .95rem; }
+  .legend b { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+  .plate h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+
+  /* WARM-UP */
+  .wu-layout { display: grid; grid-template-columns: 1fr 330px; gap: 2rem; align-items: start; }
+  .wu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+  .wu {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.3rem;
+    transition: border-color .25s, transform .25s, background .25s, opacity .25s;
+  }
+  .wu-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .55rem; }
+  .wu-num { font-family: "Anton", sans-serif; font-size: 1.7rem; color: var(--accent); line-height: 1; }
+  .wu-time { font-size: .75rem; font-weight: 700; padding: .2rem .65rem; border-radius: 99px; background: #26262f; color: var(--muted); }
+  .wu h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+  .wu p { font-size: .88rem; color: var(--muted); }
+  .wu-list .wu.active { border-color: var(--accent); background: linear-gradient(160deg, rgba(225,29,42,.16), var(--card) 70%); transform: translateY(-3px); }
+  .wu-list .wu.done { opacity: .45; }
+  .wu-list .wu.reveal { transition: opacity .5s, transform .5s, border-color .25s, background .25s; }
+  .wu-timer {
+    position: sticky; top: 84px; text-align: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 1.75rem;
+  }
+  .wu-timer .tag { font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); }
+  .ring { width: 180px; height: 180px; margin: 1rem auto 1.1rem; position: relative; }
+  .ring svg { transform: rotate(-90deg); display: block; }
+  .ring circle { fill: none; stroke-width: 12; }
+  .ring .track { stroke: var(--line); }
+  .ring .bar { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .95s linear; }
+  .ring .count { position: absolute; inset: 0; display: grid; place-items: center; font-family: "Anton", sans-serif; font-size: 3rem; font-variant-numeric: tabular-nums; }
+  .wu-timer .now { font-weight: 700; font-size: 1.1rem; min-height: 1.6em; }
+  .wu-timer .next { font-size: .85rem; color: var(--muted); min-height: 1.4em; margin-bottom: 1.25rem; }
+  .wu-timer .btns { display: flex; gap: .6rem; justify-content: center; }
+  .wu-timer button { font: inherit; cursor: pointer; border: 0; }
+  .wu-timer .btn-ghost { background: none; color: var(--text); }
+  .why { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .why span { font-size: .85rem; font-weight: 600; padding: .5rem 1rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .why span b { color: var(--accent); }
+
+  /* BMI */
+  .bmi-box { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .bmi-form { padding: 2rem; border-right: 1px solid var(--line); }
+  .fields { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field label { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+  .field input {
+    width: 100%; font: inherit; font-size: 1.1rem; font-weight: 600; color: var(--text);
+    background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: .8rem 1rem; outline: none; transition: border-color .2s;
+  }
+  .field input:focus { border-color: var(--accent); }
+  .hidden { display: none !important; }
+  .bmi-result { padding: 2rem; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(160deg, #220b0d, var(--card) 65%); }
+  .bmi-result .lbl { font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  .bmi-value { font-family: "Anton", sans-serif; font-size: clamp(3.5rem, 9vw, 5rem); line-height: 1; margin: .4rem 0 .6rem; color: var(--accent); }
+  .bmi-cat { display: inline-block; align-self: flex-start; font-weight: 700; font-size: .9rem; padding: .35rem .9rem; border-radius: 99px; background: #26262f; margin-bottom: 1.5rem; }
+  .gauge { position: relative; height: 12px; border-radius: 99px;
+    background: linear-gradient(90deg, #60a5fa 0 14%, #4ade80 14% 40%, #fbbf24 40% 60%, #f87171 60% 100%); }
+  .gauge i {
+    position: absolute; top: 50%; left: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--text); border: 4px solid var(--bg); transform: translate(-50%, -50%);
+    transition: left .5s cubic-bezier(.3,1.4,.5,1); opacity: 0;
+  }
+  .gauge-lbl { position: relative; height: 1.2em; font-size: .72rem; color: var(--muted); margin-top: .6rem; }
+  .gauge-lbl span { position: absolute; transform: translateX(-50%); }
+  .gauge-lbl span:first-child { transform: none; }
+  .gauge-lbl span:last-child { transform: translateX(-100%); }
+  .bmi-msg { margin-top: 1.4rem; font-size: .92rem; color: #d6d6dc; min-height: 3em; }
+  .bmi-note { margin-top: 1rem; font-size: .8rem; color: var(--muted); }
+  .field .seg { margin: 0; display: flex; }
+  .field .seg button { flex: 1; padding: .72rem .6rem; }
+
+  /* CLIENT PROFILE */
+  .profile { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1.1fr; background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .figs-wrap { padding: 2rem; border-right: 1px solid var(--line); background: radial-gradient(circle at 50% 75%, rgba(225,29,42,.13), transparent 65%); }
+  .figs-wrap .lbl, .bmi-result .lbl { font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  .figs { display: flex; justify-content: space-around; align-items: flex-end; gap: .5rem; margin-top: 2.25rem; min-height: 180px; }
+  .fig { position: relative; text-align: center; opacity: .6; transition: transform .45s cubic-bezier(.3,1.4,.5,1), opacity .3s; }
+  .fig svg { display: block; margin: 0 auto; }
+  .fig.on { opacity: 1; transform: scale(1.14) translateY(-6px); }
+  .fig.on svg { filter: drop-shadow(0 10px 20px rgba(225,29,42,.5)); }
+  .fig span { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .45rem; }
+  .fig.on span { color: var(--accent); }
+  .fig .you {
+    position: absolute; top: -1.5rem; left: 50%; transform: translateX(-50%); font-style: normal;
+    background: var(--accent); color: #fff; font-size: .6rem; font-weight: 800; letter-spacing: .12em; padding: .15rem .5rem; border-radius: 99px; opacity: 0;
+  }
+  .fig.on .you { opacity: 1; }
+  .pf-info { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .pf-goal { align-self: flex-start; font-weight: 700; font-size: .85rem; padding: .35rem .9rem; border-radius: 99px; background: rgba(225,29,42,.13); color: var(--accent); }
+  .pf-info h3 { font-size: 1.35rem; }
+  .pf-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .pf-stats div { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .9rem; }
+  .pf-stats b { display: block; font-family: "Anton", sans-serif; font-size: 1.45rem; line-height: 1.15; }
+  .pf-stats span { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .pf-info p { color: var(--muted); font-size: .92rem; }
+  .pf-info .btn { align-self: flex-start; }
+  .btn.disabled { opacity: .35; pointer-events: none; }
+  .meal-for {
+    background: linear-gradient(90deg, rgba(225,29,42,.15), transparent 80%); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 12px; padding: .9rem 1.1rem; margin-bottom: 1.25rem; font-size: .93rem; color: var(--muted);
+  }
+  .meal-for b { color: var(--text); }
+  .meal-tip:empty { display: none; }
+  .meal-tip { padding: .9rem 1.1rem; border-radius: 12px; background: rgba(255,107,107,.08); border-left: 3px solid var(--accent-2); color: #f7c4c4; }
+
+  /* FAQ */
+  .cta { background: var(--bg-2); }
+
+  /* HIT RULES */
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .rule { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 14px; padding: 1.1rem 1.25rem; font-size: .9rem; color: var(--muted); }
+  .rule b { display: block; color: var(--text); font-size: 1rem; margin-bottom: .35rem; }
+
+  /* MEAL PLAN */
+  .meal-top { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .meal-top .seg { margin: 0; }
+  .totals { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .total { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .55rem 1rem; font-size: .82rem; color: var(--muted); }
+  .total b { color: var(--text); font-size: 1.1rem; margin-right: .25rem; }
+  .total.p b { color: var(--accent); }
+  .meals { display: grid; gap: .8rem; }
+  .meal {
+    display: grid; grid-template-columns: 120px 1fr auto; gap: 1.25rem; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.4rem; transition: border-color .2s;
+  }
+  .meal:hover { border-color: #3a3a3a; }
+  .meal .when { font-family: "Anton", sans-serif; font-size: 1.35rem; line-height: 1.1; }
+  .meal .when small { display: block; font-family: "Inter", sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-top: .2rem; }
+  .meal h4 { font-size: 1.02rem; margin-bottom: .2rem; }
+  .meal p { font-size: .88rem; color: var(--muted); }
+  .macros { display: flex; gap: .5rem; }
+  .macro { text-align: center; min-width: 72px; padding: .45rem .6rem; border-radius: 10px; background: #202020; }
+  .macro b { display: block; font-size: 1rem; }
+  .macro span { font-size: .66rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .macro.p b { color: var(--accent); }
+  .meal-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+  .x-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.6rem; }
+  .x-card h3 { font-size: 1.2rem; margin-bottom: .35rem; }
+  .x-card > p { color: var(--muted); font-size: .9rem; margin-bottom: 1.1rem; }
+  .target-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top: 1rem; }
+  .target-out div { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .8rem; text-align: center; }
+  .target-out b { display: block; font-family: "Anton", sans-serif; font-size: 1.45rem; color: var(--accent); line-height: 1.1; }
+  .target-out span { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .swap-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.1rem; }
+  .swap-list .chip { font-size: .8rem; padding: .4rem .8rem; }
+  .x-card h4 { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
+  .faq-list { max-width: 820px; display: grid; gap: .8rem; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  details[open] { border-color: #3c3c48; }
+  summary {
+    list-style: none; cursor: pointer; padding: 1.2rem 1.4rem; font-weight: 600; font-size: 1.02rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.5rem; color: var(--accent); transition: transform .25s; flex-shrink: 0; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 1.4rem 1.3rem; color: var(--muted); }
+
+  /* CTA + FOOTER */
+  .cta { text-align: center; }
+  .cta h2 { font-size: clamp(2.8rem, 8vw, 5.5rem); margin-bottom: 1.25rem; }
+  .cta h2 span { color: var(--accent); }
+  .cta p { color: var(--muted); margin-bottom: 2rem; font-size: 1.1rem; }
+  footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .85rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .progress i { width: 72%; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .week { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-card { transform: none; max-width: 440px; }
+    .nav-links {
+      position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line); display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 1rem 1.25rem; border-top: 1px solid var(--line); }
+    .menu-btn { display: block; }
+    nav .btn { display: none; }
+    .plate { grid-template-columns: 1fr; justify-items: center; text-align: left; }
+    .wu-layout { grid-template-columns: 1fr; }
+    .wu-timer { position: static; order: -1; }
+    .bmi-box { grid-template-columns: 1fr; }
+    .meal-extra { grid-template-columns: 1fr; }
+    .profile { grid-template-columns: 1fr; }
+    .figs-wrap { border-right: 0; border-bottom: 1px solid var(--line); }
+    .bmi-form { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 480px) {
+    .bmi-form, .bmi-result { padding: 1.5rem; }
+  }
+  @media (max-width: 640px) {
+    .week { grid-template-columns: 1fr 1fr; }
+    .day { min-height: 0; }
+    .stats { gap: 1.75rem; }
+    .meal { grid-template-columns: 1fr; gap: .6rem; padding: 1.1rem 1.2rem; }
+    .meal .when { display: flex; align-items: baseline; gap: .6rem; }
+    .target-out b { font-size: 1.2rem; }
+  }
+  @media (max-width: 400px) {
+    .week { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">IRON<span>HOUR</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#plan">Weekly Plan</a>
+      <a href="#warmup">Warm-up</a>
+      <a href="#exercises">Exercises</a>
+      <a href="#nutrition">Nutrition</a>
+      <a href="#bmi">Profile &amp; BMI</a>
+      <a href="#meals">Meal Plan</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#plan" class="btn btn-primary" style="padding:.6rem 1.2rem;font-size:.85rem">Start Today</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">High-intensity training for busy people</span>
+      <h1>Train hard.<span class="hl">Train brief.</span><span class="stroke">Grow.</span></h1>
+      <p class="lead">Inspired by Mike Mentzer's Heavy Duty method: one all-out set per exercise, three short full-body sessions a week, and an Indian meal plan built to add muscle.</p>
+      <div class="hero-cta">
+        <a href="#plan" class="btn btn-primary">See the weekly plan →</a>
+        <a href="#exercises" class="btn btn-ghost">Learn the moves</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">1</div><div class="lbl">Set to failure</div></div>
+        <div class="stat"><div class="num">3<em>×</em></div><div class="lbl">Sessions / week</div></div>
+        <div class="stat"><div class="num">25<em>′</em></div><div class="lbl">Per session</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="tag">● Today's session</div>
+      <h3>HIT Full Body A</h3>
+      <div class="timer-row"><span>Warm-up</span><span>5:00</span></div>
+      <div class="timer-row"><span>Leg ext → Squat · 1 set each</span><span>6:00</span></div>
+      <div class="timer-row"><span>Smith bench · 1×failure</span><span>4:00</span></div>
+      <div class="timer-row"><span>Wide grip machine row · 1×failure</span><span>4:00</span></div>
+      <div class="timer-row"><span>Preacher curl · 1×failure</span><span>3:00</span></div>
+      <div class="timer-row"><span>Cool-down</span><span>3:00</span></div>
+      <div class="progress"><i></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>One set to failure</span><span>Train hard</span><span>Rest to grow</span><span>Eat for size</span><span>Log every set</span><span>Intensity &gt; volume</span>
+    <span>One set to failure</span><span>Train hard</span><span>Rest to grow</span><span>Eat for size</span><span>Log every set</span><span>Intensity &gt; volume</span>
+  </div>
+</div>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Coach-designed · Heavy Duty style</span>
+      <h2>HIT: one set. All out.</h2>
+      <p>Three short full-body sessions a week, built on Mike Mentzer's high-intensity principles: few exercises, one working set taken to failure, and plenty of recovery. The gym program uses the coach's exercise list. The home version follows the same rules.</p>
+    </div>
+    <div class="plan-toggle reveal" role="tablist">
+      <button class="active" data-mode="gym">🏋️ Gym</button>
+      <button data-mode="home">🏠 Home</button>
+    </div>
+    <div class="week" id="week"></div>
+    <p class="plan-note reveal"><strong>Progression rule:</strong> once you hit the top of the rep range with strict form, add about 5% weight next session. "→" means pre-exhaust: go straight from the first exercise into the second with no rest.</p>
+    <div class="rules">
+      <div class="rule reveal"><b>01 · One all-out set</b>Do 1–2 lighter warm-up sets, then one working set taken to true failure, until another rep isn't possible.</div>
+      <div class="rule reveal"><b>02 · 6–10 reps</b>Choose a weight that makes you fail between 6 and 10 reps. Legs can go a little higher, to 8–12.</div>
+      <div class="rule reveal"><b>03 · Slow &amp; strict</b>About 4 seconds up and 4 seconds down. No bouncing, swinging or momentum.</div>
+      <div class="rule reveal"><b>04 · Pre-exhaust</b>Tire the target muscle with an isolation move, then go straight into the compound: leg extension → squat, ham curl → hinge.</div>
+      <div class="rule reveal"><b>05 · Recovery = growth</b>Not beating last session's numbers? You need more rest, not more sets. Mentzer often moved trainees to fewer sessions. Agree any change with your coach.</div>
+      <div class="rule reveal"><b>06 · Log every set</b>Write down weight and reps every session. The whole goal is to beat that number next time.</div>
+    </div>
+    <p class="plan-note reveal">Training to failure is demanding. Use machines or a spotter on heavy compounds, and stop a set immediately if you feel sharp pain (as opposed to muscle burn).</p>
+  </div>
+</section>
+
+<section id="warmup">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Never skip it</span>
+      <h2>The 5-minute warm-up</h2>
+      <p>Do this before every strength session. It raises your heart rate, loosens stiff joints after a day at a desk and gets your muscles ready to work. Press start and follow along.</p>
+    </div>
+    <div class="wu-layout">
+      <div class="wu-list" id="wuList">
+        <div class="wu reveal" data-sec="60"><div class="wu-top"><span class="wu-num">01</span><span class="wu-time">60s</span></div><h3>Jumping Jacks</h3><p>Easy pace to get your heart rate up and blood flowing. Step side to side for a low-impact option.</p></div>
+        <div class="wu reveal" data-sec="40"><div class="wu-top"><span class="wu-num">02</span><span class="wu-time">40s</span></div><h3>Arm Circles</h3><p>20s forward, 20s backward. Start small and make the circles gradually bigger.</p></div>
+        <div class="wu reveal" data-sec="40"><div class="wu-top"><span class="wu-num">03</span><span class="wu-time">40s</span></div><h3>Leg Swings</h3><p>Hold a wall and swing one leg forward and back, 20s per leg. Keep your torso tall.</p></div>
+        <div class="wu reveal" data-sec="60"><div class="wu-top"><span class="wu-num">04</span><span class="wu-time">60s</span></div><h3>World's Greatest Stretch</h3><p>Lunge forward, put the same-side hand down, rotate the other arm to the ceiling. Alternate sides.</p></div>
+        <div class="wu reveal" data-sec="50"><div class="wu-top"><span class="wu-num">05</span><span class="wu-time">50s</span></div><h3>Bodyweight Squats</h3><p>Slow and controlled, reaching a little deeper each rep. Pause briefly at the bottom.</p></div>
+        <div class="wu reveal" data-sec="50"><div class="wu-top"><span class="wu-num">06</span><span class="wu-time">50s</span></div><h3>Inchworms</h3><p>Fold forward, walk hands out to a plank, then walk them back and stand up. Wakes up the whole body.</p></div>
+      </div>
+      <aside class="wu-timer reveal">
+        <span class="tag">Follow-along timer</span>
+        <div class="ring">
+          <svg viewBox="0 0 180 180" width="180" height="180" aria-hidden="true">
+            <circle class="track" cx="90" cy="90" r="80"/>
+            <circle class="bar" id="wuBar" cx="90" cy="90" r="80" stroke-dasharray="502.65" stroke-dashoffset="0"/>
+          </svg>
+          <div class="count" id="wuCount" aria-live="polite">5:00</div>
+        </div>
+        <div class="now" id="wuNow">Ready when you are</div>
+        <div class="next" id="wuNext">First up: Jumping Jacks</div>
+        <div class="btns">
+          <button class="btn btn-primary" id="wuStart">▶ Start</button>
+          <button class="btn btn-ghost" id="wuReset">Reset</button>
+        </div>
+      </aside>
+    </div>
+    <div class="why reveal">
+      <span><b>↑</b> Raises body temperature</span>
+      <span><b>↻</b> Improves range of motion</span>
+      <span><b>✓</b> Lowers injury risk</span>
+      <span><b>⚡</b> Better first working set</span>
+    </div>
+  </div>
+</section>
+
+<section id="exercises">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Master the basics</span>
+      <h2>5 moves. Whole body.</h2>
+      <p>These five exercises cover every major muscle group. Learn them well and you'll have a foundation for years of training.</p>
+    </div>
+    <div class="ex-grid">
+      <article class="ex reveal">
+        <span class="idx">01</span>
+        <div class="icon">🦵</div>
+        <h3>Squat</h3>
+        <div class="chips"><span class="chip lime">Legs · Glutes</span><span class="chip">Bodyweight / Goblet</span></div>
+        <ol>
+          <li>Stand with feet shoulder-width apart, toes slightly out.</li>
+          <li>Brace your core and push your hips back like sitting in a chair.</li>
+          <li>Lower until thighs are about parallel to the floor, chest up.</li>
+          <li>Drive through your whole foot to stand back up.</li>
+        </ol>
+        <div class="tip">Keep your knees tracking over your toes. Don't let them cave inward.</div>
+      </article>
+      <article class="ex reveal">
+        <span class="idx">02</span>
+        <div class="icon">💪</div>
+        <h3>Push-up</h3>
+        <div class="chips"><span class="chip lime">Chest · Shoulders · Triceps</span><span class="chip">Bodyweight</span></div>
+        <ol>
+          <li>Hands slightly wider than shoulders, body in a straight line.</li>
+          <li>Squeeze glutes and core so your hips don't sag.</li>
+          <li>Lower your chest toward the floor, elbows at about 45°.</li>
+          <li>Press back up until your arms are straight.</li>
+        </ol>
+        <div class="tip">Too hard? Put your hands on a bench or counter. The higher it is, the easier the push-up.</div>
+      </article>
+      <article class="ex reveal">
+        <span class="idx">03</span>
+        <div class="icon">🎒</div>
+        <h3>Bent-over Row</h3>
+        <div class="chips"><span class="chip lime">Back · Biceps</span><span class="chip">Dumbbell / Backpack</span></div>
+        <ol>
+          <li>Hold weights, hinge forward at the hips with a flat back.</li>
+          <li>Let arms hang straight below your shoulders.</li>
+          <li>Pull the weights to your lower ribs, squeezing shoulder blades.</li>
+          <li>Lower slowly with control.</li>
+        </ol>
+        <div class="tip">No dumbbells? Use a backpack loaded with books or water bottles.</div>
+      </article>
+      <article class="ex reveal">
+        <span class="idx">04</span>
+        <div class="icon">🍑</div>
+        <h3>Glute Bridge / Hip Hinge</h3>
+        <div class="chips"><span class="chip lime">Glutes · Hamstrings</span><span class="chip">Bodyweight / RDL</span></div>
+        <ol>
+          <li>Lie on your back, knees bent, feet flat and hip-width apart.</li>
+          <li>Press through your heels and lift your hips toward the ceiling.</li>
+          <li>Squeeze your glutes hard at the top for 1–2 seconds.</li>
+          <li>Lower slowly back to the floor.</li>
+        </ol>
+        <div class="tip">At the gym, swap in Romanian deadlifts once you've built some strength.</div>
+      </article>
+      <article class="ex reveal">
+        <span class="idx">05</span>
+        <div class="icon">🧱</div>
+        <h3>Plank</h3>
+        <div class="chips"><span class="chip lime">Core · Shoulders</span><span class="chip">Bodyweight</span></div>
+        <ol>
+          <li>Forearms on the floor, elbows directly under shoulders.</li>
+          <li>Extend legs back, resting on your toes.</li>
+          <li>Make a straight line from head to heels. Brace your abs.</li>
+          <li>Hold while breathing steadily. Start with 20–30 seconds.</li>
+        </ol>
+        <div class="tip">Quality beats duration. Stop the set when your hips start to drop.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="nutrition">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Fuel the work</span>
+      <h2>Simple nutrition</h2>
+      <p>You don't need a meal plan or a cupboard full of supplements. Nail these basics and your training will pay off.</p>
+    </div>
+    <div class="nut-grid">
+      <div class="nut reveal"><div class="big">🥩 1.6g</div><h3>Prioritize protein</h3><p>Aim for roughly 1.6 g of protein per kg of bodyweight daily. Include a palm-sized portion with every meal.</p></div>
+      <div class="nut reveal"><div class="big">💧 2–3L</div><h3>Stay hydrated</h3><p>Keep a water bottle nearby all day. Drink more on training days and when it's hot.</p></div>
+      <div class="nut reveal"><div class="big">🥦 ½</div><h3>Half a plate of plants</h3><p>Vegetables and fruit fill you up and give you the fiber and micronutrients that help recovery.</p></div>
+      <div class="nut reveal"><div class="big">🍱 Prep</div><h3>Batch cook on Sunday</h3><p>Cook a protein, a grain and roasted veg in one go. Three days of lunches, sorted in an hour.</p></div>
+      <div class="nut reveal"><div class="big">😴 7–9h</div><h3>Sleep is nutrition too</h3><p>Muscles grow while you rest. Poor sleep increases cravings and slows recovery.</p></div>
+      <div class="nut reveal"><div class="big">🎯 80/20</div><h3>Consistency over perfection</h3><p>Eat well 80% of the time and enjoy the rest. A good week matters more than a perfect day.</p></div>
+    </div>
+    <div class="plate reveal">
+      <div class="plate-viz" aria-hidden="true"></div>
+      <div>
+        <h3>Build a "busy-person plate"</h3>
+        <div class="legend">
+          <div><b style="background:#4ade80"></b>~40% vegetables &amp; fruit</div>
+          <div><b style="background:var(--accent)"></b>~30% protein (chicken, eggs, tofu, fish, beans)</div>
+          <div><b style="background:var(--accent-2)"></b>~25% smart carbs (rice, oats, potatoes, whole grains)</div>
+          <div><b style="background:#e5e7eb"></b>A thumb of healthy fats (olive oil, nuts, avocado)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bmi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Step 1 · Know the client</span>
+      <h2>Client profile &amp; BMI</h2>
+      <p>Enter height, weight, age, sex and diet preference. The page works out BMI, shows the body type, sets a goal and calorie target, and builds the meal plan below automatically.</p>
+    </div>
+    <div class="bmi-box reveal">
+      <div class="bmi-form">
+        <div class="seg" id="unitToggle">
+          <button class="active" data-unit="metric">Metric</button>
+          <button data-unit="imperial">Imperial</button>
+        </div>
+        <div class="fields">
+          <div class="field" data-u="metric"><label for="cm">Height (cm)</label><input id="cm" type="number" inputmode="decimal" min="50" max="260" placeholder="175"></div>
+          <div class="field-row hidden" data-u="imperial">
+            <div class="field"><label for="ft">Height (ft)</label><input id="ft" type="number" inputmode="numeric" min="1" max="8" placeholder="5"></div>
+            <div class="field"><label for="in">Inches</label><input id="in" type="number" inputmode="decimal" min="0" max="11.9" placeholder="9"></div>
+          </div>
+          <div class="field" data-u="metric"><label for="kg">Weight (kg)</label><input id="kg" type="number" inputmode="decimal" min="20" max="350" placeholder="70"></div>
+          <div class="field hidden" data-u="imperial"><label for="lb">Weight (lb)</label><input id="lb" type="number" inputmode="decimal" min="40" max="770" placeholder="155"></div>
+          <div class="field-row">
+            <div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="15" max="80" placeholder="25"></div>
+            <div class="field"><label>Sex</label>
+              <div class="seg" id="sexToggle"><button class="active" data-sex="m">Male</button><button data-sex="f">Female</button></div>
+            </div>
+          </div>
+          <div class="field"><label>Diet preference</label>
+            <div class="seg" id="prefDiet"><button class="active" data-diet="veg">🟢 Vegetarian</button><button data-diet="nonveg">🔴 Non-veg</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="bmi-result">
+        <span class="lbl">BMI</span>
+        <div class="bmi-value" id="bmiVal">--</div>
+        <span class="bmi-cat" id="bmiCat">Enter your details</span>
+        <div class="gauge"><i id="bmiMark"></i></div>
+        <div class="gauge-lbl"><span style="left:0">15</span><span style="left:14%">18.5</span><span style="left:40%">25</span><span style="left:60%">30</span><span style="left:100%">40+</span></div>
+        <p class="bmi-msg" id="bmiMsg"></p>
+        <p class="bmi-note">BMI doesn't tell muscle apart from fat, so people who lift a lot can get a high reading while being lean. Use it alongside your waist measurement, strength progress and how you feel.</p>
+      </div>
+    </div>
+
+    <div class="profile reveal">
+      <div class="figs-wrap">
+        <span class="lbl">Body type</span>
+        <div class="figs" id="figs" role="img" aria-label="Body type illustration based on BMI"></div>
+      </div>
+      <div class="pf-info">
+        <span class="pf-goal" id="pfGoal">Waiting for details</span>
+        <h3 id="pfTitle">Client profile</h3>
+        <div class="pf-stats">
+          <div><b id="pfK">--</b><span>Calories / day</span></div>
+          <div><b id="pfP">--</b><span>Protein / day</span></div>
+          <div><b id="pfT">--</b><span>Surplus / deficit (kcal)</span></div>
+          <div><b id="pfW">--</b><span>Water / day</span></div>
+        </div>
+        <p id="pfAdvice"></p>
+        <a href="#meals" class="btn btn-primary disabled" id="pfBtn">See the meal plan ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="meals">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Step 2 · Auto-built Indian meal plan</span>
+      <h2>Your meal plan</h2>
+      <p>Built automatically from the client profile. Rice, roti, poha, toast and fruit portions are scaled to hit the calorie target, while the protein foods stay the same. Carbs sit around an evening training session.</p>
+    </div>
+    <div class="meal-for reveal" id="mealFor"></div>
+    <div class="meal-top reveal">
+      <div class="seg" id="dietToggle">
+        <button class="active" data-diet="veg">🟢 Vegetarian</button>
+        <button data-diet="nonveg">🔴 Non-veg</button>
+      </div>
+      <div class="totals">
+        <div class="total p"><b id="totP">0</b>g protein</div>
+        <div class="total"><b id="totK">0</b>kcal</div>
+        <div class="total"><b id="totM">0</b>meals</div>
+      </div>
+    </div>
+    <div class="meals" id="mealList"></div>
+    <p class="plan-note meal-tip" id="mealTip"></p>
+
+    <div class="meal-extra">
+      <div class="x-card reveal">
+        <h3>Daily targets</h3>
+        <p>Taken from the client profile: estimated maintenance calories (Mifflin-St Jeor × 1.5 for 3 HIT sessions plus walking), adjusted for the goal.</p>
+        <div class="target-out">
+          <div><b id="tP">--</b><span>Protein (g)</span></div>
+          <div><b id="tK">--</b><span>Calories</span></div>
+          <div><b id="tW">--</b><span>Water (L)</span></div>
+        </div>
+        <p class="bmi-note">Weigh in weekly at the same time of day. If progress is faster than the goal or stalls for 2 weeks, adjust by about 200 kcal (roughly one roti and a glass of milk). <a href="#bmi" style="color:var(--accent)">Edit profile ↑</a></p>
+      </div>
+      <div class="x-card reveal">
+        <h3>Smart swaps</h3>
+        <p>Keep it interesting and affordable. Swap foods freely as long as the protein stays similar.</p>
+        <h4>Easy swaps</h4>
+        <div class="swap-list">
+          <span class="chip">Paneer ↔ tofu</span><span class="chip">Chicken ↔ fish / eggs</span><span class="chip">Rice ↔ millet / jowar roti</span>
+          <span class="chip">Whey ↔ sattu</span><span class="chip">Rajma ↔ chole / lobia</span><span class="chip">Poha ↔ upma / oats</span>
+        </div>
+        <h4>Budget protein heroes</h4>
+        <div class="swap-list">
+          <span class="chip lime">Soya chunks</span><span class="chip lime">Eggs</span><span class="chip lime">Dal &amp; chana</span>
+          <span class="chip lime">Curd / hung curd</span><span class="chip lime">Peanuts</span><span class="chip lime">Sattu</span><span class="chip lime">Milk</span>
+        </div>
+      </div>
+    </div>
+    <p class="plan-note reveal"><strong>Heavy Duty note:</strong> Mentzer favored a balanced diet with a modest calorie surplus over mega-doses of protein. This plan follows that idea while hitting the protein targets current research supports. All numbers are estimates, so have the coach review them, especially if there are any medical conditions.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Got questions?</span>
+      <h2>FAQ</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal"><summary>I've never lifted before. Is this plan safe for me?</summary><p>Yes. Every move can be done with bodyweight first. Start with the easiest version, focus on slow, controlled reps, and only add weight once your form feels solid. If you have an injury or medical condition, check with a doctor first.</p></details>
+      <details class="reveal"><summary>Is one set per exercise really enough?</summary><p>That's the core idea of HIT. Mentzer argued that intensity, not volume, drives growth, so one truly all-out set beats several easy ones. Studies show single sets taken to failure do build muscle, especially for beginners, though some people grow a bit more with extra sets. Run the program as written, track your numbers, and adjust with your coach.</p></details>
+      <details class="reveal"><summary>What equipment do I need for home workouts?</summary><p>Nothing to start. A pair of adjustable dumbbells or a few resistance bands will help you keep progressing. A loaded backpack is a great free alternative.</p></details>
+      <details class="reveal"><summary>How heavy should the weights be?</summary><p>Heavy enough that you reach failure, meaning you can't do another strict rep, somewhere between 6 and 10 reps. If you get more than 10, add weight next session. If you can't get 6, go lighter.</p></details>
+      <details class="reveal"><summary>I missed a workout. What now?</summary><p>Just do the next one. Don't try to "make up" sessions by doubling up. One missed day doesn't matter. Missing weeks does.</p></details>
+      <details class="reveal"><summary>When will I see results?</summary><p>Most beginners feel stronger within 2–3 weeks as the nervous system adapts. Visible changes usually show up around 6–12 weeks of consistent training and decent nutrition.</p></details>
+      <details class="reveal"><summary>Should I be sore after every workout?</summary><p>No. Some soreness is normal in the first couple of weeks, but it isn't a measure of a good workout. Progress in reps and weight is the better signal.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <h2>Your first rep<br><span>starts today.</span></h2>
+    <p>Save this page, block 30 minutes in your calendar, and show up.</p>
+    <a href="#plan" class="btn btn-primary">Back to the plan ↑</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><strong style="color:var(--text)">IRONHOUR</strong> · Strength for busy people</span>
+    <span>General fitness info only. Not medical advice.</span>
+  </div>
+</footer>
+
+<script>
+  const plans = {
+    home: [
+      { d: "Mon", t: "train", h: "HIT Full Body A", ex: ["Wall sit → Squats (slow 4-4)", "Push-ups 1×failure", "Backpack rows 1×failure", "Plank 1×max hold"], dur: "20 min" },
+      { d: "Tue", t: "cardio", h: "Active Recovery", ex: ["20–30 min easy walk", "No hard cardio"], dur: "Easy" },
+      { d: "Wed", t: "train", h: "HIT Full Body B", ex: ["Glute bridge → Reverse lunges", "Pike push-ups 1×failure", "Backpack rows 1×failure", "Dead bugs 1×failure"], dur: "20 min" },
+      { d: "Thu", t: "rest", h: "Rest & Recover", ex: ["Light stretching", "Get 8h sleep"], dur: "Off" },
+      { d: "Fri", t: "train", h: "HIT Full Body C", ex: ["Squats 1×failure (slow 4-4)", "Push-ups 1×failure", "Backpack rows 1×failure", "Glute bridges 1×failure"], dur: "20 min" },
+      { d: "Sat", t: "cardio", h: "Active Recovery", ex: ["20–30 min easy walk", "Mobility 10 min"], dur: "Easy" },
+      { d: "Sun", t: "rest", h: "Rest & Prep", ex: ["Walk outside", "Meal prep for the week"], dur: "Off" }
+    ],
+    gym: [
+      { d: "Mon", t: "train", h: "HIT Full Body A", ex: ["Leg extension → Squat pattern", "Smith bench 1×6–10", "Wide grip machine row 1×6–10", "Preacher curl 1×6–10"], dur: "25 min" },
+      { d: "Tue", t: "cardio", h: "Active Recovery", ex: ["20–30 min easy walk", "No hard cardio"], dur: "Easy" },
+      { d: "Wed", t: "train", h: "HIT Full Body B", ex: ["Ham curl → Hinge pattern", "Wide grip lat pull 1×6–10", "Machine lateral 1×8–12", "Tricep extension 1×6–10"], dur: "25 min" },
+      { d: "Thu", t: "rest", h: "Rest & Recover", ex: ["Light stretching", "Get 8h sleep"], dur: "Off" },
+      { d: "Fri", t: "train", h: "HIT Full Body C", ex: ["Squat pattern 1×8–12", "Ham curl 1×8–12", "Smith bench 1×6–10", "Wide grip lat pull 1×6–10", "Preacher curl + tricep ext 1× each"], dur: "30 min" },
+      { d: "Sat", t: "cardio", h: "Active Recovery", ex: ["20–30 min easy walk", "Mobility 10 min"], dur: "Easy" },
+      { d: "Sun", t: "rest", h: "Rest & Prep", ex: ["Walk outside", "Meal prep for the week"], dur: "Off" }
+    ]
+  };
+
+  const week = document.getElementById("week");
+  function renderPlan(mode) {
+    week.innerHTML = plans[mode].map(p => `
+      <div class="day ${p.t}">
+        <span class="dname">${p.d}</span>
+        <h4>${p.h}</h4>
+        <ul>${p.ex.map(e => `<li>${e}</li>`).join("")}</ul>
+        <span class="dur">⏱ ${p.dur}</span>
+      </div>`).join("");
+  }
+  renderPlan("gym");
+
+  document.querySelectorAll(".plan-toggle button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".plan-toggle button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPlan(btn.dataset.mode);
+    });
+  });
+
+  // Mobile menu
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.textContent = open ? "✕" : "☰";
+  });
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+    menuBtn.setAttribute("aria-expanded", false);
+  }));
+
+  // Warm-up follow-along timer
+  const wuCards = [...document.querySelectorAll("#wuList .wu")];
+  const wuMoves = wuCards.map(c => ({ name: c.querySelector("h3").textContent, sec: +c.dataset.sec }));
+  const wuTotal = wuMoves.reduce((s, m) => s + m.sec, 0);
+  const CIRC = 502.65;
+  const wuBar = document.getElementById("wuBar"), wuCount = document.getElementById("wuCount");
+  const wuNow = document.getElementById("wuNow"), wuNext = document.getElementById("wuNext");
+  const wuStart = document.getElementById("wuStart");
+  let wuIdx = 0, wuLeft = wuMoves[0].sec, wuTimer = null, wuStarted = false;
+  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+  function wuRender() {
+    wuCards.forEach((c, i) => {
+      c.classList.toggle("active", wuStarted && i === wuIdx);
+      c.classList.toggle("done", i < wuIdx);
+    });
+    if (wuIdx >= wuMoves.length) {
+      wuCount.textContent = "✓";
+      wuBar.style.strokeDashoffset = 0;
+      wuNow.textContent = "Warm-up complete 🔥";
+      wuNext.textContent = "Now go hit your first set.";
+      return;
+    }
+    if (!wuStarted) {
+      wuCount.textContent = fmt(wuTotal);
+      wuBar.style.strokeDashoffset = 0;
+      wuNow.textContent = "Ready when you are";
+      wuNext.textContent = `First up: ${wuMoves[0].name}`;
+      return;
+    }
+    const m = wuMoves[wuIdx];
+    wuCount.textContent = fmt(wuLeft);
+    wuBar.style.strokeDashoffset = CIRC * (1 - wuLeft / m.sec);
+    wuNow.textContent = m.name;
+    wuNext.textContent = wuMoves[wuIdx + 1] ? `Next: ${wuMoves[wuIdx + 1].name}` : "Last one, finish strong!";
+  }
+  function wuTick() {
+    wuLeft--;
+    if (wuLeft <= 0) {
+      wuIdx++;
+      if (wuIdx >= wuMoves.length) { wuStop(); wuStart.textContent = "↻ Again"; wuRender(); return; }
+      wuLeft = wuMoves[wuIdx].sec;
+    }
+    wuRender();
+  }
+  function wuStop() { clearInterval(wuTimer); wuTimer = null; }
+  function wuReset() { wuStop(); wuIdx = 0; wuLeft = wuMoves[0].sec; wuStarted = false; wuStart.textContent = "▶ Start"; wuRender(); }
+
+  wuStart.addEventListener("click", () => {
+    if (wuIdx >= wuMoves.length) wuReset();
+    if (wuTimer) { wuStop(); wuStart.textContent = "▶ Resume"; return; }
+    wuStarted = true;
+    wuStart.textContent = "❚❚ Pause";
+    wuRender();
+    wuTimer = setInterval(wuTick, 1000);
+  });
+  document.getElementById("wuReset").addEventListener("click", wuReset);
+  wuRender();
+
+  // ---------- Client profile → auto-built Indian meal plan ----------
+  const $ = id => document.getElementById(id);
+  const fmtN = n => Math.round(n).toLocaleString("en-IN");
+  const frac = q => {
+    const w = Math.floor(q), r = Math.round((q - w) * 4) / 4;
+    const f = { 0: "", 0.25: "¼", 0.5: "½", 0.75: "¾" }[r];
+    return (w ? w : (f ? "" : "0")) + f;
+  };
+
+  // Flexible carb portions: these scale with the calorie target
+  const UNITS = {
+    roti:   { k: 100, p: 3, step: 1,   min: 1,  f: q => `${q} roti${q > 1 ? "s" : ""}` },
+    rice:   { k: 200, p: 4, step: .25, min: .5, f: q => `${frac(q)} cup rice` },
+    poha:   { k: 250, p: 6, step: .5,  min: .5, f: q => `${frac(q)} cup${q > 1 ? "s" : ""} peanut poha` },
+    banana: { k: 105, p: 1, step: .5,  min: .5, f: q => q === 1 ? "1 banana" : q < 1 ? "½ banana" : `${frac(q)} bananas` },
+    toast:  { k: 80,  p: 3, step: 1,   min: 1,  f: q => `${q} multigrain toast${q > 1 ? "s" : ""}` }
+  };
+
+  // p/k = the fixed (protein) part of each meal; flex = base carb portions
+  const snack = { t: "11:00 AM", tag: "Mid-morning", h: "Roasted chana + banana", d: "40 g roasted chana, {banana}", p: 9, k: 150, flex: { banana: 1 } };
+  const pre = { t: "4:30 PM", tag: "Pre-workout", h: "Peanut poha + chaas", d: "{poha} with peas, 1 glass chaas. Eat 60–90 min before training", p: 3, k: 60, flex: { poha: 1.5 } };
+  const bed = { t: "10:30 PM", tag: "Before bed", h: "Haldi doodh or hung curd", d: "1 glass turmeric milk or 150 g hung curd: slow-digesting protein overnight", p: 9, k: 160, opt: true };
+  const mealPlans = {
+    veg: [
+      { t: "7:30 AM", tag: "Breakfast", h: "Paneer moong dal chilla + milk", d: "3 moong dal chillas stuffed with 75 g paneer, green chutney, 1 glass (250 ml) milk", p: 35, k: 600 },
+      snack,
+      { t: "1:30 PM", tag: "Lunch", h: "Rajma chawal thali", d: "1 cup rajma, {rice}, {roti}, 200 g curd, cucumber-onion salad", p: 22, k: 380, flex: { rice: 1, roti: 2 } },
+      pre,
+      { t: "7:00 PM", tag: "Post-workout", h: "Whey or sattu shake + banana", d: "1 scoop whey in water + {banana} (no whey: 3 tbsp sattu in milk)", p: 24, k: 120, flex: { banana: 1 } },
+      { t: "9:00 PM", tag: "Dinner", h: "Soya chunk curry, dal & roti", d: "50 g (dry) soya chunks curry, 1 bowl dal, {roti}, sabzi of your choice", p: 37, k: 465, flex: { roti: 2 } },
+      bed
+    ],
+    nonveg: [
+      { t: "7:30 AM", tag: "Breakfast", h: "Egg bhurji, toast + milk", d: "2 whole eggs + 2 whites as bhurji, {toast}, 1 glass (250 ml) milk", p: 23, k: 370, flex: { toast: 2 } },
+      snack,
+      { t: "1:30 PM", tag: "Lunch", h: "Chicken curry rice plate", d: "120 g chicken curry, {rice}, {roti}, 150 g curd, salad", p: 35, k: 370, flex: { rice: 1, roti: 1 } },
+      pre,
+      { t: "7:00 PM", tag: "Post-workout", h: "Whey shake + banana", d: "1 scoop whey in water + {banana} (no whey: 4 boiled egg whites)", p: 24, k: 120, flex: { banana: 1 } },
+      { t: "9:00 PM", tag: "Dinner", h: "Tandoori fish / chicken tikka, dal & roti", d: "150 g tandoori fish or chicken tikka, 1 bowl dal, {roti}, sabzi", p: 44, k: 430, flex: { roti: 2 } },
+      bed
+    ]
+  };
+
+  function buildPlan(dietKey, targetK) {
+    const flexK = m => Object.entries(m.flex || {}).reduce((a, [u, q]) => a + UNITS[u].k * q, 0);
+    const solve = list => {
+      if (!targetK) return 1;
+      const fixed = list.reduce((s, m) => s + m.k, 0), flex = list.reduce((s, m) => s + flexK(m), 0);
+      return Math.min(1.8, Math.max(0.3, (targetK - fixed) / flex));
+    };
+    const make = (list, mult) => list.map(m => {
+      let p = m.p, k = m.k, d = m.d;
+      for (const [u, base] of Object.entries(m.flex || {})) {
+        const U = UNITS[u];
+        const q = Math.max(U.min, Math.round(base * mult / U.step) * U.step);
+        p += U.p * q; k += U.k * q;
+        d = d.replace(`{${u}}`, U.f(q));
+      }
+      return { ...m, d, p: Math.round(p), k: Math.round(k / 10) * 10 };
+    });
+    const sum = (l, key) => l.reduce((s, m) => s + m[key], 0);
+    let list = mealPlans[dietKey], plan = make(list, solve(list));
+    if (targetK && sum(plan, "k") > targetK + 100) {        // over target even when scaled: drop the optional bedtime snack
+      list = list.filter(m => !m.opt);
+      plan = make(list, solve(list));
+    }
+    return { plan, p: sum(plan, "p"), k: sum(plan, "k") };
+  }
+
+  // BMI categories → body type, goal and calorie adjustment
+  const cats = [
+    { max: 18.5, name: "Underweight", color: "#60a5fa", msg: "Focus on eating enough, especially protein, and steady strength training to build healthy mass.",
+      goal: { name: "Bulk · gain weight & muscle", adj: 500, pk: 2.0, advice: "Eat in a clear surplus. Don't skip meals, and lean on calorie-dense foods like milk, peanuts, bananas and a little ghee. Train hard and sleep 8 hours." } },
+    { max: 25, name: "Healthy range", color: "#4ade80", msg: "Nice! Keep training consistently and use strength progress as your main goal.",
+      goal: { name: "Lean bulk · build muscle", adj: 300, pk: 1.8, advice: "A small surplus is enough to build muscle without much fat. Aim to gain about 0.5–1 kg a month and keep beating your logbook numbers." } },
+    { max: 30, name: "Overweight", color: "#fbbf24", msg: "Strength training plus a small calorie deficit and daily walking is a great combination. If you carry a lot of muscle, this may overstate it.",
+      goal: { name: "Recomp · lose fat, keep muscle", adj: -300, pk: 2.0, advice: "A small deficit with high protein lets you lose fat while HIT keeps, and often builds, muscle. Keep most carbs around training. If you're very muscular, BMI may overstate this, so check with your coach." } },
+    { max: Infinity, name: "Obese range", color: "#f87171", msg: "Start with the bodyweight plan, walk daily and build sustainable habits. A doctor can help you set safe targets.",
+      goal: { name: "Fat loss first", adj: -500, pk: 2.0, advice: "Aim for steady fat loss of about 0.5 kg a week: high protein, smaller rice and roti portions, and a daily walk. Have your doctor or coach set and monitor the targets." } }
+  ];
+
+  // Body-type illustration
+  const FIGS = [0.72, 1, 1.38, 1.8], FIG_LBL = ["Underweight", "Healthy", "Overweight", "Obese"];
+  function figSVG(f, on) {
+    const sh = 21 * Math.pow(f, .6), wa = 15 * Math.pow(f, 1.6), hp = 16 * Math.pow(f, 1.1),
+          aw = 7.5 * Math.pow(f, .9), lw = 10 * f;
+    const c = on ? "var(--accent)" : "#3a3a3a", s = 'stroke="#171717" stroke-width="2"';
+    return `<svg viewBox="0 0 100 215" width="80" height="160" aria-hidden="true"><g fill="${c}">
+      <circle cx="50" cy="20" r="13"/><rect x="45" y="30" width="10" height="12" rx="3"/>
+      <rect x="${50 - lw - 1.5}" y="112" width="${lw}" height="98" rx="${lw / 2}" ${s}/>
+      <rect x="51.5" y="112" width="${lw}" height="98" rx="${lw / 2}" ${s}/>
+      <path d="M${50 - sh} 46 Q${50 - wa} 85 ${50 - hp} 120 L${50 + hp} 120 Q${50 + wa} 85 ${50 + sh} 46 Z"/>
+      <rect x="${50 - sh}" y="39" width="${sh * 2}" height="16" rx="8"/>
+      <rect x="${50 - sh - aw + 2}" y="43" width="${aw}" height="68" rx="${aw / 2}" ${s}/>
+      <rect x="${50 + sh - 2}" y="43" width="${aw}" height="68" rx="${aw / 2}" ${s}/>
+    </g></svg>`;
+  }
+
+  let profile = null, diet = "veg", sex = "m", unit = "metric";
+  const mealList = $("mealList");
+
+  function renderMeals() {
+    const { plan, p, k } = buildPlan(diet, profile && profile.kcal);
+    mealList.innerHTML = plan.map(m => `
+      <div class="meal">
+        <div class="when">${m.t}<small>${m.tag}</small></div>
+        <div><h4>${m.h}</h4><p>${m.d}</p></div>
+        <div class="macros">
+          <div class="macro p"><b>~${m.p}g</b><span>Protein</span></div>
+          <div class="macro"><b>~${m.k}</b><span>kcal</span></div>
+        </div>
+      </div>`).join("");
+    $("totP").textContent = "~" + p;
+    $("totK").textContent = "~" + fmtN(k);
+    $("totM").textContent = plan.length;
+    $("mealFor").innerHTML = profile
+      ? `<b>Personalized:</b> ${profile.kg} kg · ${profile.goal.name} · ${diet === "veg" ? "Vegetarian" : "Non-veg"} · target <b>${fmtN(profile.kcal)} kcal &amp; ${profile.protein} g protein</b>`
+      : `<b>Default plan</b> (about 75 kg, lean bulk). <a href="#bmi" style="color:var(--accent)">Fill in the client profile ↑</a> to personalize it.`;
+    const tips = [];
+    if (profile) {
+      const dk = profile.kcal - k, dp = profile.protein - p;
+      if (dk > 200) tips.push(`Still ~${fmtN(dk)} kcal short of target: add 1 tbsp ghee (~120 kcal), a glass of milk (~150) or a handful of peanuts (~170).`);
+      if (dk < -200) tips.push(`This is ~${fmtN(-dk)} kcal over target even at the smallest portions: swap the rice for extra salad and sabzi, and keep cooking oil to a minimum.`);
+      if (dp > 10) tips.push(`Protein is ~${dp} g short: add 100 g paneer or chicken (~20 g) or an extra scoop of whey (~24 g).`);
+    }
+    $("mealTip").innerHTML = tips.length ? "<strong>Adjust:</strong> " + tips.join(" ") : "";
+  }
+
+  function applyProfile() {
+    const pf = profile;
+    $("figs").innerHTML = FIGS.map((f, i) => `<div class="fig${pf && i === pf.ci ? " on" : ""}"><em class="you">YOU</em>${figSVG(f, pf && i === pf.ci)}<span>${FIG_LBL[i]}</span></div>`).join("");
+    $("pfGoal").textContent = pf ? pf.goal.name : "Waiting for details";
+    $("pfTitle").textContent = pf ? `${pf.sex === "m" ? "Male" : "Female"}, ${pf.age} · ${pf.kg} kg · BMI ${pf.bmi.toFixed(1)}` : "Client profile";
+    $("pfK").textContent = $("tK").textContent = pf ? fmtN(pf.kcal) : "--";
+    $("pfP").textContent = pf ? pf.protein + " g" : "--";
+    $("tP").textContent = pf ? pf.protein : "--";
+    $("pfW").textContent = pf ? pf.water + " L" : "--";
+    $("tW").textContent = pf ? pf.water : "--";
+    $("pfT").textContent = pf ? (pf.goal.adj > 0 ? "+" : "−") + Math.abs(pf.goal.adj) : "--";
+    $("pfAdvice").textContent = pf
+      ? pf.goal.advice + (pf.ageAssumed ? " (Age assumed to be 25. Enter it for a better estimate.)" : "")
+      : "Fill in height and weight above. The body type, goal, targets and meal plan all update automatically.";
+    $("pfBtn").classList.toggle("disabled", !pf);
+    renderMeals();
+  }
+
+  const bmiVal = $("bmiVal"), bmiCat = $("bmiCat"), bmiMark = $("bmiMark"), bmiMsg = $("bmiMsg");
+  function calcBMI() {
+    let m, kg;
+    if (unit === "metric") {
+      m = parseFloat($("cm").value) / 100;
+      kg = parseFloat($("kg").value);
+    } else {
+      const inches = (parseFloat($("ft").value) || 0) * 12 + (parseFloat($("in").value) || 0);
+      m = inches * 0.0254;
+      kg = parseFloat($("lb").value) * 0.45359237;
+    }
+    if (!(m > 0.5 && m < 2.7 && kg > 15 && kg < 400)) {
+      bmiVal.textContent = "--";
+      bmiCat.textContent = "Enter your details";
+      bmiCat.style.color = ""; bmiCat.style.background = "";
+      bmiMark.style.opacity = 0;
+      bmiMsg.textContent = "";
+      profile = null;
+      applyProfile();
+      return;
+    }
+    const bmi = kg / (m * m);
+    const ci = cats.findIndex(c => bmi < c.max), c = cats[ci];
+    bmiVal.textContent = bmi.toFixed(1);
+    bmiCat.textContent = c.name;
+    bmiCat.style.color = c.color;
+    bmiCat.style.background = c.color + "22";
+    bmiMark.style.opacity = 1;
+    bmiMark.style.left = ((Math.min(Math.max(bmi, 15), 40) - 15) / 25 * 100) + "%";
+    bmiMsg.textContent = c.msg;
+
+    // Calorie & protein targets
+    const ageIn = parseInt($("age").value, 10), ageOk = ageIn >= 15 && ageIn <= 80, age = ageOk ? ageIn : 25;
+    const bmr = 10 * kg + 6.25 * m * 100 - 5 * age + (sex === "m" ? 5 : -161);
+    const kcal = Math.max(sex === "m" ? 1600 : 1300, Math.round((bmr * 1.5 + c.goal.adj) / 50) * 50);
+    const refW = ci >= 2 ? 24.9 * m * m : kg;   // overweight/obese: base protein on a healthy goal weight
+    profile = {
+      bmi, ci, goal: c.goal, sex, age, ageAssumed: !ageOk,
+      kg: Math.round(kg), kcal, protein: Math.round(refW * c.goal.pk / 5) * 5,
+      water: Math.min(4.5, kg * 0.035 + 0.5).toFixed(1)
+    };
+    applyProfile();
+  }
+  ["cm", "kg", "ft", "in", "lb", "age"].forEach(id => $(id).addEventListener("input", calcBMI));
+
+  document.querySelectorAll("#sexToggle button").forEach(btn => btn.addEventListener("click", () => {
+    sex = btn.dataset.sex;
+    document.querySelectorAll("#sexToggle button").forEach(b => b.classList.toggle("active", b === btn));
+    calcBMI();
+  }));
+  document.querySelectorAll("#dietToggle button, #prefDiet button").forEach(btn => btn.addEventListener("click", () => {
+    diet = btn.dataset.diet;
+    document.querySelectorAll("#dietToggle button, #prefDiet button").forEach(b => b.classList.toggle("active", b.dataset.diet === diet));
+    renderMeals();
+  }));
+
+  document.querySelectorAll("#unitToggle button").forEach(btn => btn.addEventListener("click", () => {
+    if (btn.dataset.unit === unit) return;
+    // Carry values across when switching units
+    if (btn.dataset.unit === "imperial") {
+      const cm = parseFloat($("cm").value), kg = parseFloat($("kg").value);
+      if (cm) { const ti = Math.round(cm / 2.54); $("ft").value = Math.floor(ti / 12); $("in").value = ti % 12; }
+      if (kg) $("lb").value = Math.round(kg / 0.45359237);
+    } else {
+      const ti = (parseFloat($("ft").value) || 0) * 12 + (parseFloat($("in").value) || 0), lb = parseFloat($("lb").value);
+      if (ti) $("cm").value = Math.round(ti * 2.54);
+      if (lb) $("kg").value = Math.round(lb * 0.45359237);
+    }
+    unit = btn.dataset.unit;
+    document.querySelectorAll("#unitToggle button").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("[data-u]").forEach(el => el.classList.toggle("hidden", el.dataset.u !== unit));
+    calcBMI();
+  }));
+  calcBMI();
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
