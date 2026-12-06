@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>IRONHOUR · Coach view</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin">
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo">IRON<span>HOUR</span></a>
+    <div class="nav-right">
+      <a class="nav-back" href="index.html">← Back to site</a>
+      <button class="nav-auth hidden" id="authBtn" type="button">Log out</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap adm">
+  <div class="adm-head">
+    <span class="eyebrow">Coach view</span>
+    <h1 class="adm-title">Clients</h1>
+  </div>
+
+  <div class="locked hidden" id="admMsg"></div>
+
+  <form class="x-card adm-login hidden" id="admLogin">
+    <h3>Coach log in</h3>
+    <p>Log in with the account that's registered as a coach.</p>
+    <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-primary" type="submit">Log in</button>
+    <p class="form-msg" id="lMsg" role="status"></p>
+  </form>
+
+  <div class="hidden" id="admApp">
+    <div class="adm-stats" id="admStats"></div>
+    <div class="adm-tools">
+      <input id="admSearch" type="search" placeholder="Search name or email" aria-label="Search clients">
+      <button class="btn btn-ghost" id="admRefresh" type="button">↻ Refresh</button>
+    </div>
+    <div class="x-card">
+      <div class="tbl-wrap"><table class="tbl adm-tbl" id="clientTbl"></table></div>
+    </div>
+
+    <div class="x-card detail hidden" id="clientDetail">
+      <div class="detail-head">
+        <div><h2 id="dName"></h2><span class="muted" id="dSub"></span></div>
+        <button class="dlg-x" type="button" id="dClose" aria-label="Close client details">✕</button>
+      </div>
+      <div class="pf-stats d-stats" id="dStats"></div>
+      <div class="prog-grid">
+        <div class="x-card inner">
+          <div class="chart-head"><h3>Bodyweight (kg)</h3><span class="chart-sum" id="dWSum"></span></div>
+          <div id="dWChart"></div>
+        </div>
+        <div class="x-card inner">
+          <div class="chart-head"><h3>Strength</h3><select id="dEx" aria-label="Exercise"></select></div>
+          <div id="dSChart"></div>
+        </div>
+      </div>
+      <div class="chart-head"><h3>Recent workouts</h3><span class="chart-sum">Last 20 sessions</span></div>
+      <div class="tbl-wrap"><table class="tbl" id="dTbl"></table></div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
