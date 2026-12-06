@@ -14,5 +14,7 @@
 // =====================================================================
 window.IRONHOUR_CONFIG = {
   SUPABASE_URL: "https://ibgyhqwmnfzyciybfoaw.supabase.co",
-  SUPABASE_KEY: "sb_publishable_6FV6yiJrCCPQcWqvW-6JdQ_smcbdMnX"
+  SUPABASE_KEY: "sb_publishable_6FV6yiJrCCPQcWqvW-6JdQ_smcbdMnX",
+  // Name of the AI coach Edge Function in Supabase (Edge Functions list)
+  COACH_FUNCTION: "clever-processor"
 };

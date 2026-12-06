@@ -155,5 +155,5 @@
     hit.addEventListener("pointerleave", hide);
   }
 
-  window.IH = { sb, configured, url: cfg.SUPABASE_URL, key: cfg.SUPABASE_KEY, esc, today, fmtDate, fmtDateY, daysAgo, num, fmtKg, bmiInfo, SESSIONS, fetchAll, strengthPoints, lineChart };
+  window.IH = { sb, configured, url: cfg.SUPABASE_URL, key: cfg.SUPABASE_KEY, coachFn: cfg.COACH_FUNCTION || "coach-chat", esc, today, fmtDate, fmtDateY, daysAgo, num, fmtKg, bmiInfo, SESSIONS, fetchAll, strengthPoints, lineChart };
 })();

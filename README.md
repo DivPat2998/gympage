@@ -141,7 +141,7 @@ Log in on the site, click **💬 AI Coach** and try *"Review my last week of tra
 
 | Message in the chat | Fix |
 |---|---|
-| "The AI coach function isn't deployed yet" | Step D: check the function name is exactly `coach-chat`. |
+| "The AI coach function isn't deployed yet" | Step D: the function name must match `COACH_FUNCTION` in `config.js` (default `coach-chat`). If Supabase gave it a random name, put that name in `config.js`. |
 | "…the Anthropic API key is missing or invalid" | Step C: check the secret name and value, then redeploy. |
 | "Your session has expired" right after logging in | Turn off the JWT verification toggle (step D.4). |
 | "The AI coach isn't set up yet (run supabase/ai-coach.sql)" | Step A. |

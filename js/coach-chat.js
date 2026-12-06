@@ -1,7 +1,7 @@
 // AI coach chat widget. Talks to the coach-chat Supabase Edge Function, which
 // holds the Anthropic key and reads the client's own profile + logs.
 (function () {
-  const { sb, configured, url, key, esc } = window.IH;
+  const { sb, configured, url, key, coachFn, esc } = window.IH;
   const q = id => document.getElementById(id);
   const fab = q("chatFab"), panel = q("chatPanel"), log = q("chatLog"), form = q("chatForm"), input = q("chatInput"), send = q("chatSend");
   const SUGGESTIONS = [
@@ -93,7 +93,7 @@
     try {
       const { data } = await sb.auth.getSession();
       if (!data.session) throw new Error("Please log in again.");
-      const res = await fetch(`${url}/functions/v1/coach-chat`, {
+      const res = await fetch(`${url}/functions/v1/${encodeURIComponent(coachFn)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: key, Authorization: `Bearer ${data.session.access_token}` },
         body: JSON.stringify({ messages: history.slice(-20) })
