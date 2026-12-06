@@ -23,7 +23,7 @@ set search_path = ''
 as $$
   select exists (select 1 from public.coaches c where c.user_id = auth.uid());
 $$;
-revoke all on function public.is_coach() from public;
+revoke all on function public.is_coach() from public, anon;
 grant execute on function public.is_coach() to authenticated;
 
 -- ---------- Client profiles ----------------------------------------
