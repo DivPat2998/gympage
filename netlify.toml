@@ -10,7 +10,20 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# Coach view: keep out of search engines (Netlify serves it at /admin and /admin.html)
 [[headers]]
   for = "/admin.html"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Database setup and Edge Function source live in the repo but aren't part of the site
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404.html"
+  status = 404
+  force = true

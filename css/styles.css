@@ -533,7 +533,7 @@ body.admin { min-height: 100vh; }
 
 /* ===================== AI COACH CHAT ===================== */
 .chat-fab {
-  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90;
+  position: fixed; right: 1.25rem; bottom: 4.5rem; z-index: 90;   /* sits above Netlify's corner badge */
   display: inline-flex; align-items: center; gap: .45rem;
   font: inherit; font-weight: 700; font-size: .95rem; color: #fff; cursor: pointer;
   background: var(--accent); border: 0; border-radius: 999px; padding: .85rem 1.3rem;
@@ -542,8 +542,8 @@ body.admin { min-height: 100vh; }
 .chat-fab:hover { transform: translateY(-2px); }
 .chat-fab.open { background: #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 .chat-panel {
-  position: fixed; right: 1.25rem; bottom: 5.25rem; z-index: 95;
-  width: min(400px, calc(100vw - 2rem)); height: min(600px, calc(100vh - 7.5rem));
+  position: fixed; right: 1.25rem; bottom: 8.5rem; z-index: 95;
+  width: min(400px, calc(100vw - 2rem)); height: min(600px, calc(100vh - 10.75rem));
   display: flex; flex-direction: column; overflow: hidden;
   background: var(--card); border: 1px solid #333; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.6);
 }
@@ -579,7 +579,7 @@ body.admin { min-height: 100vh; }
 .chat-send:disabled { opacity: .4; cursor: progress; }
 .chat-foot { display: flex; justify-content: space-between; gap: .5rem; padding: 0 1rem .6rem; font-size: .7rem; color: var(--muted); }
 @media (max-width: 480px) {
-  .chat-panel { right: .5rem; left: .5rem; width: auto; bottom: 4.75rem; height: calc(100vh - 6.5rem); }
-  .chat-fab { right: .75rem; bottom: .75rem; }
+  .chat-panel { right: .5rem; left: .5rem; width: auto; bottom: 7.75rem; height: calc(100vh - 9.5rem); }
+  .chat-fab { right: .75rem; bottom: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .6; } }
